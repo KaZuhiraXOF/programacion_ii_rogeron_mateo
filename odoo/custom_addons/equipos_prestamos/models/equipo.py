@@ -12,6 +12,7 @@ class Equipo(models.Model):
         ('laptop', 'Laptop'),
         ('proyector', 'Proyector'),
         ('camara', 'Cámara'),
+        ('impresora','Impresora'),
         ('otro', 'Otro'),
     ], string='Categoría')
     estado = fields.Selection([

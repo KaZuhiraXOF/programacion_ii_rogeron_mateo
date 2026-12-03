@@ -1,0 +1,69 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+
+    <!-- ① Vista de lista -->
+    <record id="equipo_empleados_view_list" model="ir.ui.view">
+        <field name="name">equipo.empleados.view.list</field>
+        <field name="model">equipo.empleados</field>
+        <field name="arch" type="xml">
+            <list string="Empleados">
+                <field name="nombre"/>
+                <field name="apellido"/>
+                <field name="cedula"/>
+                <field name="correo"/>
+                <field name="salario_base"/>
+            </list>
+        </field>
+    </record>
+
+    <!-- ② Vista de formulario -->
+    <record id="equipo_empleados_view_form" model="ir.ui.view">
+        <field name="name">equipo.empleados.view.form</field>
+        <field name="model">equipo.empleados</field>
+        <field name="arch" type="xml">
+            <form string="Empleado">
+                <sheet>
+                    <div class="oe_title">
+                        <label for="nombre"/>
+                        <h1>
+                            <field name="nombre" placeholder="Ej. Mateo"/>
+                        </h1>
+                    </div>
+                    <group>
+                        <group>
+                            <field name="apellido" placeholder="Ej. Pérez"/>
+                            <field name="cedula" placeholder="Ej. 1712345678"/>
+                        </group>
+                        <group>
+                            <field name="correo" placeholder="juan.perez@empresa.com"/>
+                            <field name="salario_base"/>
+                        </group>
+                    </group>
+                </sheet>
+            </form>
+        </field>
+    </record>
+
+    <!-- ③ Acción -->
+    <record id="action_equipo_empleados" model="ir.actions.act_window">
+        <field name="name">Empleados</field>
+        <field name="res_model">equipo.empleados</field>
+        <field name="view_mode">list,form</field>
+        <field name="help" type="html">
+            <p class="o_view_nocontent_smiling_face">
+                Ingresa un empleado para vincularlo a tu empresa.
+            </p>
+            <p>
+                El empleado es aquel que te permite dar rienda suelta a tu empresa,
+                y que te ayuda a gestionar los equipos de manera eficiente.
+            </p>
+        </field>
+    </record>
+
+    <!-- ④ Submenú hijo (usa el menú raíz ya creado en equipo_views.xml) -->
+    <menuitem id="menu_equipo_empleados"
+            name="Empleados"
+            parent="menu_equipo_prestamos_root"
+            action="action_equipo_empleados"
+            sequence="20"/>
+</odoo>

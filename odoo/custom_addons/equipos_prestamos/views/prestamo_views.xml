@@ -1,0 +1,71 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+
+    <!-- ① Vista de lista -->
+    <record id="equipo_prestamos_prestamo_view_list" model="ir.ui.view">
+        <field name="name">equipo.prestamos.prestamo.view.list</field>
+        <field name="model">equipo.prestamos.prestamo</field>
+        <field name="arch" type="xml">
+            <list string="Préstamos">
+                <field name="equipo_id"/>
+                <field name="solicitante_id"/>
+                <field name="fecha_prestamo"/>
+                <field name="fecha_devolucion_esperada"/>
+                <field name="estado"/>
+            </list>
+        </field>
+    </record>
+
+    <!-- ② Vista de formulario -->
+    <record id="equipo_prestamos_prestamo_view_form" model="ir.ui.view">
+        <field name="name">equipo.prestamos.prestamo.view.form</field>
+        <field name="model">equipo.prestamos.prestamo</field>
+        <field name="arch" type="xml">
+            <form string="Préstamo">
+                <sheet>
+                    <div class="oe_title">
+                        <label for="equipo_id"/>
+                        <h1>
+                            <field name="equipo_id"/>
+                        </h1>
+                    </div>
+                    <group>
+                        <group>
+                            <field name="solicitante_id"/>
+                            <field name="estado"/>
+                        </group>
+                        <group>
+                            <field name="fecha_prestamo"/>
+                            <field name="fecha_devolucion_esperada"/>
+                            <field name="fecha_devolucion_real"/>
+                        </group>
+                    </group>
+                </sheet>
+            </form>
+        </field>
+    </record>
+
+    <!-- ③ Acción -->
+    <record id="action_equipo_prestamos_prestamo" model="ir.actions.act_window">
+        <field name="name">Préstamos</field>
+        <field name="res_model">equipo.prestamos.prestamo</field>
+        <field name="view_mode">list,form</field>
+        <field name="help" type="html">
+            <p class="o_view_nocontent_smiling_face">
+                Crea tu primer préstamo para gestionar la entrega de equipos.
+            </p>
+            <p>
+                Un préstamo permite el uso de un equipo a un usuario:
+                Préstamos de equipos
+            </p>
+        </field>
+    </record>
+
+    <!-- ④ Submenú hijo (usa el menú raíz ya creado en equipo_views.xml) -->
+    <menuitem id="menu_equipo_prestamos_prestamo"
+            name="Préstamos"
+            parent="menu_equipo_prestamos_root"
+            action="action_equipo_prestamos_prestamo"
+            sequence="10"/>
+
+</odoo>

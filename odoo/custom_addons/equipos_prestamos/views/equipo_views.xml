@@ -13,6 +13,7 @@
                 <field name="codigo"/>
                 <field name="name"/>
                 <field name="categoria"/>
+                <field name="etiqueta_ids" widget="many2many_tags"/>
                 <field name="estado" widget="badge"/>
             </list>
         </field>
@@ -34,6 +35,7 @@
                     <group>
                         <group>
                             <field name="codigo" placeholder="EQ-0001"/>
+                            <field name="etiqueta_ids" widget="many2many_tags"/>
                         </group>
                         <group>
                             <field name="categoria"/>

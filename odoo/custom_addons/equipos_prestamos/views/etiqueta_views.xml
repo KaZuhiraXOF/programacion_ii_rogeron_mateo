@@ -1,0 +1,65 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+
+    <!-- ① Vista de lista -->
+    <record id="equipo_etiqueta_view_list" model="ir.ui.view">
+        <field name="name">equipo.etiqueta.view.list</field>
+        <field name="model">equipo.etiqueta</field>
+        <field name="arch" type="xml">
+            <list string="Etiqueta">
+                <field name="name"/>
+                <field name="codigo"/>
+                <field name="descripcion"/>
+            </list>
+        </field>
+    </record>
+
+    <!-- ② Vista de formulario -->
+    <record id="equipo_etiqueta_view_form" model="ir.ui.view">
+        <field name="name">equipo.etiqueta.view.form</field>
+        <field name="model">equipo.etiqueta</field>
+        <field name="arch" type="xml">
+            <form string="Marca">
+                <sheet>
+                    <div class="oe_title">
+                        <label for="name"/>
+                        <h1>
+                            <field name="name" placeholder="Ej. HP"/>
+                        </h1>
+                    </div>
+                    <group>
+                        <group>
+                            <field name="codigo" placeholder="MRC-001"/>
+                        </group>
+                        <group>
+                            <field name="descripcion" placeholder="Descripción de la marca"/>
+                        </group>
+                    </group>
+                </sheet>
+            </form>
+        </field>
+    </record>
+
+    <!-- ③ Acción -->
+    <record id="action_equipo_etiqueta" model="ir.actions.act_window">
+        <field name="name">Etiqueta</field>
+        <field name="res_model">equipo.etiqueta</field>
+        <field name="view_mode">list,form</field>
+        <field name="help" type="html">
+            <p class="o_view_nocontent_smiling_face">
+                Etiqueta de registro de prestamo
+            </p>
+            <p>
+                Una identificación que permite diferenciar 
+                los equipos de manera más eficiente, y que ayuda a gestionar los equipos de manera eficiente.
+            </p>
+        </field>
+    </record>
+
+    <!-- ④ Submenú hijo (usa el menú raíz ya creado en equipo_views.xml) -->
+    <menuitem id="menu_equipo_etiqueta"
+            name="Etiqueta"
+            parent="menu_equipo_prestamos_root"
+            action="action_equipo_etiqueta"
+            sequence="20"/>
+</odoo>

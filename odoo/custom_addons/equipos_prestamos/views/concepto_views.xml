@@ -1,0 +1,70 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+
+    <!-- ① Vista de lista -->
+    <record id="equipo_concepto_view_list" model="ir.ui.view">
+        <field name="name">equipo.concepto.view.list</field>
+        <field name="model">equipo.concepto</field>
+        <field name="arch" type="xml">
+            <list string="Conceptos Salariales"
+                decoration-success="tipo == 'ingreso'"
+                decoration-danger="tipo == 'descuento'">
+                <field name="name"/>
+                <field name="tipo" widget="badge"/>
+                <field name="monto_fijo"/>
+                <field name="es_recurrente"/>
+            </list>
+        </field>
+    </record>
+
+    <!-- ② Vista de formulario -->
+    <record id="equipo_concepto_view_form" model="ir.ui.view">
+        <field name="name">equipo.concepto.view.form</field>
+        <field name="model">equipo.concepto</field>
+        <field name="arch" type="xml">
+            <form string="Concepto Salarial">
+                <sheet>
+                    <div class="oe_title">
+                        <label for="name"/>
+                        <h1>
+                            <field name="name" placeholder="Ej. Bono de alimentación"/>
+                        </h1>
+                    </div>
+                    <group>
+                        <group>
+                            <field name="tipo"/>
+                            <field name="monto_fijo"/>
+                        </group>
+                        <group>
+                            <field name="es_recurrente"/>
+                        </group>
+                    </group>
+                </sheet>
+            </form>
+        </field>
+    </record>
+
+    <!-- ③ Acción -->
+    <record id="action_equipo_concepto" model="ir.actions.act_window">
+        <field name="name">Conceptos Salariales</field>
+        <field name="res_model">equipo.concepto</field>
+        <field name="view_mode">list,form</field>
+        <field name="help" type="html">
+            <p class="o_view_nocontent_smiling_face">
+                Crea tu primer concepto salarial para asignarlo a los empleados.
+            </p>
+            <p>
+                Define los ingresos adicionales (bonos, horas extra) o descuentos
+                recurrentes que aplican en la nómina.
+            </p>
+        </field>
+    </record>
+
+    <!-- ④ Submenú hijo (usa el menú raíz ya creado en equipo_views.xml) -->
+    <menuitem id="menu_equipo_concepto"
+            name="Conceptos Salariales"
+            parent="menu_equipo_prestamos_root"
+            action="action_equipo_concepto"
+            sequence="70"/>
+
+</odoo>

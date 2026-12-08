@@ -15,6 +15,7 @@ class Equipo(models.Model):
         ('impresora','Impresora'),
         ('otro', 'Otro'),
     ], string='Categoría')
+
     estado = fields.Selection([
         ('disponible', 'Disponible'),
         ('prestado', 'Prestado'),
@@ -35,3 +36,10 @@ class Equipo(models.Model):
         column2='etiqueta_id',
         string='Etiquetas',
     )
+
+    marca_id = fields.Many2one(
+            comodel_name='equipo.marcas',
+            string='Marca',
+            ondelete='restrict',
+            index=True,
+        )

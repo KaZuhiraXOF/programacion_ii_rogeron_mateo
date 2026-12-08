@@ -29,6 +29,8 @@ Long description of module's purpose
         'views/empleado_views.xml',
         'views/prestamo_views.xml',
         'views/etiqueta_views.xml',
+        'views/departamento_views.xml',
+        'views/concepto_views.xml',
     ],
     # only loaded in demonstration mode
     'demo': [

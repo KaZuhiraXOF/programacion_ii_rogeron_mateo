@@ -4,3 +4,5 @@ access_equipo_marcas,equipo.marcas,model_equipo_marcas,base.group_user,1,1,1,1
 access_equipo_empleados,equipo.empleados,model_equipo_empleados,base.group_user,1,1,1,1
 access_equipo_prestamos_prestamo,equipo.prestamos.prestamo,model_equipo_prestamos_prestamo,base.group_user,1,1,1,1
 access_equipo_etiqueta,equipo.etiqueta,model_equipo_etiqueta,base.group_user,1,1,1,1
+access_equipo_departamento,equipo.departamento,model_equipo_departamento,base.group_user,1,1,1,1
+access_equipo_concepto,equipo.concepto,model_equipo_concepto,base.group_user,1,1,1,1

@@ -12,6 +12,7 @@
                 decoration-warning="estado == 'mantenimiento'">
                 <field name="codigo"/>
                 <field name="name"/>
+                <field name="marca_id"/>
                 <field name="categoria"/>
                 <field name="etiqueta_ids" widget="many2many_tags"/>
                 <field name="estado" widget="badge"/>
@@ -35,6 +36,7 @@
                     <group>
                         <group>
                             <field name="codigo" placeholder="EQ-0001"/>
+                            <field name="marca_id"/>
                             <field name="etiqueta_ids" widget="many2many_tags"/>
                         </group>
                         <group>
@@ -47,8 +49,7 @@
         </field>
     </record>
 
-    <!-- ③ Acción: qué modelo abrir y con qué vistas.
-        El menú ④ la referencia por este id. -->
+    <!-- ③ Acción -->
     <record id="action_equipo_prestamos_equipo" model="ir.actions.act_window">
         <field name="name">Equipos</field>
         <field name="res_model">equipo.prestamos.equipo</field>
@@ -64,14 +65,13 @@
         </field>
     </record>
 
-    <!-- ④a Menú raíz: sin action, solo agrupa.
-        Desaparece de la barra si se queda sin hijos. -->
+    <!-- ④a Menú raíz -->
     <menuitem id="menu_equipo_prestamos_root"
             name="Préstamos de Equipos"
             groups="base.group_user"
             sequence="10"/>
 
-    <!-- ④b Menú hoja: parent → ④a,  action → ③ -->
+    <!-- ④b Menú hoja -->
     <menuitem id="menu_equipo_prestamos_equipo"
             name="Equipos"
             parent="menu_equipo_prestamos_root"

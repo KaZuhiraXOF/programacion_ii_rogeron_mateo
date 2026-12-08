@@ -11,7 +11,9 @@
                 <field name="apellido"/>
                 <field name="cedula"/>
                 <field name="correo"/>
+                <field name="departamento_id"/>
                 <field name="salario_base"/>
+                <field name="concepto_ids" widget="many2many_tags"/>
             </list>
         </field>
     </record>
@@ -33,10 +35,12 @@
                         <group>
                             <field name="apellido" placeholder="Ej. Pérez"/>
                             <field name="cedula" placeholder="Ej. 1712345678"/>
+                            <field name="departamento_id"/>
                         </group>
                         <group>
                             <field name="correo" placeholder="juan.perez@empresa.com"/>
                             <field name="salario_base"/>
+                            <field name="concepto_ids" widget="many2many_tags"/>
                         </group>
                     </group>
                 </sheet>
@@ -62,8 +66,9 @@
 
     <!-- ④ Submenú hijo (usa el menú raíz ya creado en equipo_views.xml) -->
     <menuitem id="menu_equipo_empleados"
-            name="Empleados"
-            parent="menu_equipo_prestamos_root"
-            action="action_equipo_empleados"
-            sequence="20"/>
+              name="Empleados"
+              parent="menu_equipo_prestamos_root"
+              action="action_equipo_empleados"
+              sequence="30"/>
+
 </odoo>

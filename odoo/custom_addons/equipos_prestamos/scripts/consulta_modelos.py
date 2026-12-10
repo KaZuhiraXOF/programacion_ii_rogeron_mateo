@@ -128,3 +128,138 @@ nombre de equipo: Laptop Dell 2-K1Q2
 nombre de equipo: Laptop HP 754-HK122
 
 '''
+
+
+'''
+SCRIPTS DE CONSULTA HECHO MEDIANTE EMPLEADOS
+
+# montar una variable con respecto al modelo empleados
+Empleados = env['equipo.empleados']
+empleados = Empleados.search([])
+
+# limpiar el entorno del shell de odoo
+env.cr.rollback()
+env.invalidate_all()
+
+# imprimir ids
+empleados.ids
+
+# ver lista de un campo especifico
+empleados.mapped('nombre')
+
+# filtrar por un campo especifico
+empleados.filtered(lambda e: e.apellido == 'García')
+
+# consulta
+empleados.search([('departamento_id', '=', 2)])
+empleados.search([('departamento_id', '=', 3)])
+empleados.search([('departamento_id', '=', 1)])
+
+for empleado in empleados:
+    print("Nombre del empleado:", empleado.nombre)
+    print("Departamento:", empleado.departamento_id.name)
+
+for empleado in Empleados.search([], order='nombre desc', limit=3, offset=0):
+    print("Nombre del empleado:", empleado.nombre)
+
+conteo_empleados = Empleados.search_count([])
+conteo_empleados
+
+# ordenar por un campo especifico
+empleados.sorted(key=lambda e: (e.cedula, e.nombre))
+
+# operaciones de conjuntos
+a = Empleados.browse([1, 2, 3])
+b = Empleados.browse([2, 3])
+a | b
+a & b
+a - b
+
+# grupos asociados y grupos de usuario
+env.user.name
+env.ref('base.group_user')
+
+# contexto usuario
+env.context
+
+# sudo - privilegios elevados
+env['equipo.empleados'].sudo().search_count([])
+
+# Dominios de rango
+empleados = Empleados.search([('departamento_id', '!=', 1)])
+empleados
+empleados = Empleados.search_count([('nombre', 'ilike', 'mat%')])
+empleados
+empleados = Empleados.search_count([('departamento_id', 'in', [1, 2])])
+empleados
+empleados = Empleados.search_count([('departamento_id', 'not in', [1, 2])])
+empleados
+empleados = Empleados.search_count([('nombre', 'not ilike', 'mat')])
+empleados
+empleados = Empleados.search_count([('id', '>=', 3)])
+empleados
+empleados = Empleados.search_count([('id', '>', 3)])
+empleados
+empleados = Empleados.search_count([('id', '<', 3)])
+empleados
+empleados = Empleados.search(['|', ('departamento_id', '=', 1), ('apellido', '=', 'García')])
+empleados
+
+def dominio_empleados(departamento_id=None, apellido=None):
+    filtro = []
+    if departamento_id:
+        filtro.append(('departamento_id', '=', departamento_id))
+    if apellido:
+        filtro.append(('apellido', '=', apellido))
+    return env['equipo.empleados'].search(filtro)
+
+empleados = dominio_empleados(departamento_id=1)
+for empleado in empleados:
+    print("nombre de empleado:", empleado.nombre)
+'''
+
+
+
+#CRUD EN SHELL
+
+Etiqueta = env['equipo.etiqueta']
+Etiqueta.create([{'name':'pequeño', 'codigo':'EQ-009', 'descripcion': 'descripcion equipos de oficina'},{'name': 'recien llegado', 'codigo':'EQ-123','descripcion':'Articulos cuya publicacion es reciente'}])
+equipo.etiqueta(5, 6)
+
+equipos = Equipo.browse(1)
+equipos.write({'name':'Laptop Asus Vivobook'})
+True
+env.cr.commit()
+
+
+Empleados.search([('departamento_id','=',1)]).write({'salario_base': 900.00})
+True
+env.cr.commit()
+
+Equipo.create([
+    {
+    'name': 'Laptop HP TravelMate P2-1',
+    'codigo': 'EQ-004',
+    'categoria': 'laptop',
+    'estado': 'disponible',
+    'marca_id': 2,
+    'prestamo_ids':[
+        Command.create({
+            'solicitante_id': 1,
+            'fecha_prestamo': '2024-12-01',
+        }),
+        Command.create({
+            'solicitante_id': 2,
+            'fecha_prestamo': '2024-12-12',
+        }),
+    ]
+    }
+])
+
+etiqueta_eliminar = Etiqueta.browse(5)
+etiqueta_eliminar.unlink()
+Etiqueta.browse(5).exists()
+
+Equipo.search_read([('estado', '=','disponible')], ['name','codigo'])
+
+env['equipo.prestamos.prestamo']read_group(domain=[],groupby=['estado'],aggregates={'id': 'count'},)

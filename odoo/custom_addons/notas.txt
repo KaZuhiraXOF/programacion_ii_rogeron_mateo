@@ -1,1 +1,11 @@
 python odoo/odoo-bin --config=odoo-dev.conf -u equipoprestamos -d odoo19_dev --stop-after-init
+
+
+python odoo/odoo-bin shell --config=odoo-dev.conf -d odoo19_dev
+
+
+python odoo/odoo-bin shell --config=odoo-dev.conf -d odoo19_dev </home/alumnos/Documentos/progra2/programacion_ii_rogeron_mateo/odoo/custom_addons/equipos_prestamos/scripts/1_contar_equipos.py
+
+
+exec(open('/home/alumnos/Documentos/progra2/programacion_ii_rogeron_mateo/odoo/custom_addons/equipos_prestamos/scripts/2_listar_equipos.py').read())
+exec(open('/ruta/archivo.py').read())

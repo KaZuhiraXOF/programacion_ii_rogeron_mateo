@@ -263,3 +263,8 @@ Etiqueta.browse(5).exists()
 Equipo.search_read([('estado', '=','disponible')], ['name','codigo'])
 
 env['equipo.prestamos.prestamo']read_group(domain=[],groupby=['estado'],aggregates={'id': 'count'},)
+
+Prestamo._read_group(domain=[],groupby=[],aggregates=['dias_atraso:sum'])
+Prestamo._read_group(domain=[],groupby=[],aggregates=['dias_atraso:avg'])
+Prestamo._read_group(domain=[],groupby=[],aggregates=['dias_atraso:min','dias_atraso:max'])
+
